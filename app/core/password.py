@@ -1,11 +1,12 @@
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 
+
 ph = PasswordHasher(
     time_cost=3,
     memory_cost=65536,
     parallelism=4,
-    hash_len=32
+    hash_len=32,
 )
 
 
@@ -18,3 +19,4 @@ def verify_password(hash: str, password: str) -> bool:
         return ph.verify(hash, password)
     except VerifyMismatchError:
         return False
+

@@ -18,3 +18,9 @@ venv/
 
 # Logs
 *.log
+
+# Environment
+.env
+.env.*
+!.env.example
+

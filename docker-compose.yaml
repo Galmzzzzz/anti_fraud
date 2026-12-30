@@ -2,6 +2,12 @@ services:
   app:
     build:
       dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql+asyncpg://gala:gala@pg:5432/anti_fraud
+      JWT_SECRET_KEY: qwerqwer12341234
+      JWT_ACCESS_COOKIE_NAME: my_access_token
+      JWT_EXPIRES: 3600
+      JWT_COOKIE_EXPIRES: 3600
     ports:
       - "8000:8000"
     depends_on:

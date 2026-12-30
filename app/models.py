@@ -1,8 +1,10 @@
-from sqlalchemy.orm import Mapped, mapped_column, DeclarativeBase
-from sqlalchemy import BigInteger, String, Boolean, ForeignKey, DateTime, func
+from sqlalchemy import BigInteger, Boolean, DateTime, ForeignKey, String, func
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
 
 class Base(DeclarativeBase):
     pass
+
 
 class UsersModel(Base):
     __tablename__ = "users"
@@ -14,6 +16,7 @@ class UsersModel(Base):
     ip: Mapped[str] = mapped_column(String(45), nullable=False)
     country: Mapped[str] = mapped_column(String(64), nullable=False, default="unknown")
 
+
 class UserDevicesModel(Base):
     __tablename__ = "user_devices"
 
@@ -23,6 +26,7 @@ class UserDevicesModel(Base):
     user_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     screen_width: Mapped[int] = mapped_column(BigInteger)
     screen_height: Mapped[int] = mapped_column(BigInteger)
+
 
 class TransactionsModel(Base):
     __tablename__ = "transactions"
@@ -36,20 +40,32 @@ class TransactionsModel(Base):
     device_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("user_devices.device_id", ondelete="SET NULL"))
     user_ip: Mapped[str] = mapped_column(String(45))
 
+
 class FraudReportsModel(Base):
     __tablename__ = "fraud_reports"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    transaction_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("transactions.id", ondelete="CASCADE"), nullable=False)
+    transaction_id: Mapped[int] = mapped_column(
+        BigInteger,
+        ForeignKey("transactions.id", ondelete="CASCADE"),
+        nullable=False,
+    )
     user_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     detected_at: Mapped[DateTime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     reason: Mapped[str] = mapped_column(String(255))
     status: Mapped[str] = mapped_column(String(32), default="open")
 
+
 class UserRolesModel(Base):
     __tablename__ = "user_roles"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    user_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, unique=True)
+    user_id: Mapped[int] = mapped_column(
+        BigInteger,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True,
+    )
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[DateTime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
